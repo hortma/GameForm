@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Form</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <section class="tabs">
+            <!-- Aba 1: Entrar -->
+            <input type="radio" id="entrar" name="formtype" value="entrar" checked>
+            <label for="entrar" class="btn ubuntu-medium">Entrar</label>
+
+            <form action="#" method="POST" id="login" class="tab-content">
+                <div class="input-div">
+                    <label for="login-email" class="input-label ubuntu-bold">E-mail</label>
+                    <input type="email" name="email" id="login-email" placeholder="seu@email.com" class="ubuntu-regular"
+                        required>
+                </div>
+
+                <div class="input-div">
+                    <label for="login-senha" class="input-label ubuntu-bold">Senha</label>
+                    <input type="password" name="senha" id="login-senha" placeholder="Digite sua senha"
+                        class="ubuntu-regular" required>
+                </div>
+
+                <!-- Tipo de perfil -->
+                <fieldset>
+                    <legend class="input-label ubuntu-bold">Tipo de perfil (demonstração)</legend>
+
+                    <div class="flex-gap">
+                        <div class="radio-option">
+                            <input type="radio" name="perfil" id="perfil-jogador" value="jogador" checked>
+                            <label for="perfil-jogador" class="radio ubuntu-bold">
+                                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M1.24264 8.24264L8 15L14.7574 8.24264C15.553 7.44699 16 6.36786 16 5.24264V5.05234C16 2.8143 14.1857 1 11.9477 1C10.7166 1 9.55233 1.55959 8.78331 2.52086L8 3.5L7.21669 2.52086C6.44767 1.55959 5.28338 1 4.05234 1C1.8143 1 0 2.8143 0 5.05234V5.24264C0 6.36786 0.44699 7.44699 1.24264 8.24264Z"
+                                        fill="currentColor"></path>
+                                </svg>
+                                Jogador
+                            </label>
+                        </div>
+
+                        <div class="radio-option">
+                            <input type="radio" name="perfil" id="perfil-devindie" value="devindie">
+                            <label for="perfil-devindie" class="radio ubuntu-bold">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M2 6C2 4.34315 3.34315 3 5 3H19C20.6569 3 22 4.34315 22 6V15C22 16.6569 20.6569 18 19 18H13V19H15C15.5523 19 16 19.4477 16 20C16 20.5523 15.5523 21 15 21H9C8.44772 21 8 20.5523 8 20C8 19.4477 8.44772 19 9 19H11V18H5C3.34315 18 2 16.6569 2 15V6ZM5 5C4.44772 5 4 5.44772 4 6V15C4 15.5523 4.44772 16 5 16H19C19.5523 16 20 15.5523 20 15V6C20 5.44772 19.5523 5 19 5H5Z"
+                                        fill="currentColor"></path>
+                                </svg>
+                                Dev Indie
+                            </label>
+                        </div>
+
+                        <div class="radio-option">
+                            <input type="radio" name="perfil" id="perfil-empresa" value="empresa">
+                            <label for="perfil-empresa" class="radio ubuntu-bold">
+                                <svg fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M30 5.984h-7.988v-1.938c0-1.655-1.346-3-3-3h-6.014c-1.655 0-3 1.345-3 3v1.938h-7.999c-1.099 0-2 0.901-2 2v7.008h-0.001v2h0.001v11.963c0 1.099 0.9 2 2 2h28c1.099 0 2-0.901 2-2v-20.971c0-1.099-0.901-2-2-2h0zM11.999 4.046c0-0.552 0.448-1 1-1h6.013c0.552 0 1 0.448 1 1v1.938h-8.014zM2.001 7.984h28v7.008h-11.012v-1.024c0-1.102-0.898-2-2-2h-1.992c-1.102 0-2 0.898-2 2v1.024h-10.996v-7.008zM16.99 19.004h-1.994v-5.036h1.992zM2 28.954v-11.963h10.996v2.012c0 1.102 0.897 2 2 2h1.992c1.102 0 2-0.898 2-2v-2.012h11.012v11.963h-28z">
+                                    </path>
+                                </svg>
+                                Empresa
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-submit ubuntu-bold">Entrar na plataforma</button>
+
+                <!-- Área de postagem -->
+                <div class="textarea-div">
+                    <textarea name="historia" rows="8"
+                        placeholder="Compartilhe seus pensamentos, experiências ou uma história..."
+                        class="source-code-pro"></textarea>
+
+                    <div class="flex-space-between">
+                        <span class="ubuntu-regular">
+                            Imagens e vídeos podem ter até 10MB cada. <br>
+                            Selecione até 4 arquivos.
+                        </span>
+
+                        <label for="login-arquivo">
+                            <svg class="btn btn-active btn-file" viewBox="0 0 512 512" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M454.821,253.582L273.256,435.14c-11.697,11.697-25.124,20.411-39.484,26.235 c-21.529,8.729-45.165,10.928-67.755,6.55c-22.597-4.378-44.054-15.25-61.597-32.784c-11.69-11.69-20.396-25.118-26.227-39.484 c-8.729-21.529-10.929-45.165-6.55-67.748c4.386-22.597,15.25-44.055,32.778-61.596l203.13-203.13 c7.141-7.134,15.299-12.43,24.035-15.969c13.1-5.318,27.516-6.656,41.263-3.994c13.769,2.677,26.798,9.27,37.498,19.963 c7.133,7.134,12.423,15.292,15.968,24.035c5.318,13.092,6.657,27.502,3.987,41.264c-2.67,13.762-9.262,26.783-19.955,37.498 L213.261,363.064c-2.534,2.528-5.375,4.364-8.436,5.61c-4.571,1.851-9.661,2.335-14.495,1.396 c-4.848-0.954-9.355-3.225-13.15-7.006c-2.534-2.534-4.364-5.368-5.603-8.429c-1.865-4.571-2.342-9.668-1.402-14.495 c0.947-4.841,3.225-9.355,7.005-13.149l175.521-175.528l-29.616-29.617l-175.528,175.52c-6.536,6.536-11.505,14.182-14.801,22.313 c-4.941,12.195-6.166,25.473-3.702,38.202c2.449,12.73,8.686,24.989,18.503,34.799c6.543,6.55,14.182,11.519,22.305,14.809 c12.202,4.948,25.473,6.165,38.21,3.702c12.722-2.449,24.989-8.678,34.806-18.511L439.97,195.602 c11.142-11.149,19.571-24.113,25.167-37.917c8.394-20.717,10.48-43.314,6.294-64.971c-4.179-21.643-14.73-42.432-31.46-59.155 c-11.149-11.142-24.114-19.571-37.918-25.166c-20.717-8.401-43.314-10.48-64.971-6.301c-21.643,4.186-42.431,14.737-59.155,31.468 L74.803,236.695c-15.713,15.691-27.552,33.931-35.426,53.352c-11.817,29.154-14.765,60.97-8.863,91.462 c5.888,30.478,20.717,59.696,44.29,83.254c15.698,15.713,33.931,27.552,53.36,35.426c29.146,11.811,60.97,14.758,91.455,8.863 c30.478-5.895,59.696-20.717,83.254-44.29l181.566-181.564L454.821,253.582z">
+                                </path>
+                            </svg>
+                        </label>
+                        <input type="file" name="arquivo" id="login-arquivo" accept="image/*,video/*" multiple hidden>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Aba 2: Cadastrar -->
+            <input type="radio" id="cadastrar" name="formtype" value="cadastrar">
+            <label for="cadastrar" class="btn ubuntu-medium">Cadastrar</label>
+
+            <form action="#" method="POST" id="cadastro" class="tab-content">
+                <div class="input-div">
+                    <label for="cadastro-nome" class="input-label ubuntu-bold">Nome de usuário</label>
+                    <input type="text" name="nome" id="cadastro-nome" placeholder="Seu apelido" class="ubuntu-regular"
+                        required>
+                </div>
+
+                <div class="input-div">
+                    <label for="cadastro-email" class="input-label ubuntu-bold">E-mail</label>
+                    <input type="email" name="email" id="cadastro-email" placeholder="seu@email.com"
+                        class="ubuntu-regular" required>
+                </div>
+
+                <div class="input-div">
+                    <label for="cadastro-senha" class="input-label ubuntu-bold">Senha</label>
+                    <input type="password" name="senha" id="cadastro-senha" placeholder="Crie uma senha"
+                        class="ubuntu-regular" required>
+                </div>
+
+                <button type="submit" class="btn btn-submit ubuntu-bold">Criar conta</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

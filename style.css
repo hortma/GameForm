@@ -1,0 +1,345 @@
+/* ==========================================================================
+   1. Variables & Typography
+   ========================================================================== */
+
+:root {
+    /* Shape */
+    --radius: 10px;
+    --border-size: 1px;
+
+    /* Surfaces */
+    --bg-color: #0d1120;
+    --card-bg-color: #141a2f;
+    --tabs-bg-color: #292942;
+    --secondary-bg-color: #3d4160;
+
+    /* Text */
+    --text-inactive: #becae2;
+    --text-active: #f8fdf8;
+    --text-placeholder: #424763;
+
+    /* Primary action */
+    --primary-bg-color: #a68afc;
+    --primary-text-color: #130a41;
+
+    /* Selected radio option */
+    --radio-active-bg: #403765;
+    --radio-active-border: #9c93cc;
+
+    /* Borders */
+    --border-color: var(--text-placeholder);
+}
+
+.ubuntu-light,
+.ubuntu-regular,
+.ubuntu-medium,
+.ubuntu-bold,
+.ubuntu-light-italic,
+.ubuntu-regular-italic,
+.ubuntu-medium-italic,
+.ubuntu-bold-italic {
+    font-family: "Ubuntu", sans-serif;
+}
+
+.ubuntu-light {
+    font-weight: 300;
+    font-style: normal;
+}
+
+.ubuntu-regular {
+    font-weight: 400;
+    font-style: normal;
+}
+
+.ubuntu-medium {
+    font-weight: 500;
+    font-style: normal;
+}
+
+.ubuntu-bold {
+    font-weight: 700;
+    font-style: normal;
+}
+
+.ubuntu-light-italic {
+    font-weight: 300;
+    font-style: italic;
+}
+
+.ubuntu-regular-italic {
+    font-weight: 400;
+    font-style: italic;
+}
+
+.ubuntu-medium-italic {
+    font-weight: 500;
+    font-style: italic;
+}
+
+.ubuntu-bold-italic {
+    font-weight: 700;
+    font-style: italic;
+}
+
+.source-code-pro {
+    font-family: "Source Code Pro", monospace;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+}
+
+/* ==========================================================================
+   2. Reset & Base Elements
+   ========================================================================== */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: var(--text-inactive);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+svg {
+    width: 100%;
+    max-width: 25px;
+    height: auto;
+}
+
+span {
+    color: var(--text-placeholder);
+}
+
+/* ==========================================================================
+   3. Layout
+   ========================================================================== */
+
+main {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: var(--card-bg-color);
+    border: var(--border-size) solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.flex-space-between {
+    display: flex;
+    justify-content: space-between;
+}
+
+.flex-gap {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   4. Tabs System (baseado em abas.html)
+   ========================================================================== */
+
+.tabs {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    column-gap: 3px;
+    row-gap: 10px;
+}
+
+/* Fundo da barra superior de abas mantendo o mesmo visual original */
+.tabs::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    background-color: var(--tabs-bg-color);
+    border-radius: var(--radius);
+    z-index: 0;
+}
+
+.tabs>input[type="radio"] {
+    display: none;
+}
+
+.tabs>label {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.tabs>label:first-of-type {
+    margin-left: 3px;
+}
+
+.tabs>label:last-of-type {
+    margin-right: 3px;
+}
+
+.tabs>.tab-content {
+    width: 100%;
+    order: 1;
+    display: none;
+}
+
+.tabs>input[type="radio"]:checked+label {
+    color: var(--text-active);
+    background-color: var(--secondary-bg-color);
+}
+
+.tabs>input[type="radio"]:checked+label+.tab-content {
+    display: flex;
+}
+
+/* ==========================================================================
+   5. Form Elements
+   ========================================================================== */
+
+form {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+fieldset {
+    width: 100%;
+    border: 0;
+}
+
+legend {
+    margin-bottom: 6px;
+    font-size: small;
+}
+
+input {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    font-size: 1.1rem;
+    border: var(--border-size) solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--bg-color);
+}
+
+textarea {
+    width: 500px;
+    height: 150px;
+    resize: none;
+    border: 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: medium;
+    background-color: var(--card-bg-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-placeholder);
+}
+
+button {
+    color: var(--text-inactive);
+    background-color: var(--tabs-bg-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   6. Components
+   ========================================================================== */
+
+/* --- Labels --- */
+
+.input-label {
+    font-size: small;
+}
+
+/* --- Buttons --- */
+
+.btn {
+    height: 40px;
+    padding: 5px;
+}
+
+.btn-active {
+    color: var(--text-active);
+    background-color: var(--secondary-bg-color);
+    border-radius: var(--radius);
+}
+
+.btn-submit {
+    width: 360px;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--primary-text-color);
+    background-color: var(--primary-bg-color);
+    font-size: 0.95rem;
+}
+
+.btn-file {
+    min-width: 40px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* --- Text inputs --- */
+
+.input-div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+/* --- Profile type (radio cards) --- */
+
+.radio-option input[type="radio"] {
+    display: none;
+}
+
+.radio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 170px;
+    height: 90px;
+    padding: 5px;
+    color: var(--text-inactive);
+    background-color: var(--tabs-bg-color);
+    border: var(--border-size) solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: small;
+    cursor: pointer;
+}
+
+.radio-option input[type="radio"]:checked+.radio {
+    color: var(--text-active);
+    background-color: var(--radio-active-bg);
+    border-color: var(--radio-active-border);
+}
+
+/* --- Post area --- */
+
+.textarea-div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
